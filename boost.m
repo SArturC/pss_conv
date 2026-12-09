@@ -47,7 +47,7 @@ t_settle = 70e-3;    % início da perturbação
 n_period_settle = 1; % períodos da senoide após o degrau
 
 dt_save = 1/(50*Fsw);    % passo salvo
-dt_max  = 1/(200*Fsw);   % passo máximo integração
+dt_max  = 1/(1000*Fsw);   % passo máximo integração
 
 t_start = t_settle;
 t_final = t_start + (n_period_settle + n_cycles)/f_exc;
@@ -87,7 +87,7 @@ fprintf(fid,'.param delta_d = %.12g\n',delta_d);
 fprintf(fid,'.param f_exc   = %.12g\n',f_exc);
 
 fprintf(fid,'.param t_start = %.12g\n',t_start);
-fprintf(fid,'.param t_stop  = %.12g\n',t_final);
+fprintf(fid,'.param t_final  = %.12g\n',t_final);
 
 fprintf(fid,'.param dt_save = %.12g\n',dt_save);
 fprintf(fid,'.param dt_max  = %.12g\n',dt_max);
