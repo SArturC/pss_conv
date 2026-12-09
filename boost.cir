@@ -1,0 +1,54 @@
+Conversor Boost source boost.cir
+*
+* Implementação do conversor boost
+* Nível 2: transistor como chave e componentes não ideias
+* Erickson, seção 2.3
+*
+* *****************************************
+
+* DESCRIÇÃO DO CIRCUITO
+* parâmetros calculados pelo MATLAB
+.include "boost_params.inc"
+
+* definição dos componentes
+* pwm source
+vpwm	pwm GND PULSE(0 1 0 1e-12 1e-12 {dut*per} {per})
+
+* entrada
+vg	vin GND  DC   {Vs}
+l1	vin n1   {L}  IC={IL0 - (dIL/2)}
+rl	n1  nsw  {rL}
+
+* transistor
+s1	nsw GND  pwm    GND SW
+a1	nsw vout Dideal
+
+* circuito de saída
+c1	vout GND {Co}
+ro	vout GND {Ro}
+
+* definição dos modelos
+.model SW     SW( Ron=1.0e-9   Roff=1.0e9  Vt=0.5 )
+.model Dideal sidiode(Ron=1m Roff=1e12 Rrev=1e6 Vfwd=0 Epsilon=10m)
+
+* COMANDOS DA SIMULAÇÃO
+.options savecurrents TEMP = 27
+
+* PARÂMETROS DA SIMULAÇÃO
+.ic v(vout) = {Vco + (dVco/2)} ; tensão inicial do capacitor
+.tran {per/100} {1000*per} uic
+
+* Medidas
+.meas tran vout_avg AVG V(vout) FROM={900*per} TO={1000*per}
+.meas tran il_avg   AVG I(l1)   FROM={900*per} TO={1000*per}
+.meas tran rl_avg   AVG I(ro)   FROM={900*per} TO={1000*per}
+
+.control ;
+destroy all
+run
+plot vout
+plot @l1[i]
+plot @ro[i]
+.endc
+.end
+
