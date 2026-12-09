@@ -68,3 +68,99 @@ fprintf(fid,'.param rL   = %.12g\n',rL);
 fclose(fid);
 
 disp('Arquivo boost_params.inc gerado.');
+
+% ============================================================
+%  6. MODELO DO CONVERSOR
+% =============================================================
+
+A = [-rL/L     -(1-dut)/L  ;
+     (1-dut)/Co  -1/(Co*Ro)];
+B = [Vco/L;
+    -IL/Co];
+C = [0  1];
+D = 0;
+
+%% Indice IFP em funcao da frequencia
+
+pss = anl_qsr_c(A,B,C,D,'mode','input');
+nu = pss.del;  % IFP garantido pela LMI
+[a, b] = ss2tf(A,B,C,D);
+G = tf(a, b);
+% Vetor de frequencias (rad/s)
+w = logspace(1, log10(1e4*2*pi), 1000);
+% Calculo do indice IFP
+nu_IFP = zeros(length(w), 1);
+
+for k = 1:length(w)
+    % Resposta em frequencia
+    Gw = freqresp(G, w(k));
+    % Matriz hermitiana
+    H = Gw + Gw';
+    % Menor autovalor
+    nu_IFP(k) = 0.5 * min(real(eig(H)));
+end
+
+semilogx(w/(2*pi),nu_IFP,'LineWidth',2);
+xlabel('Frequência (Hz)')
+ylabel('IFP')
+grid on
+
+%% Fase do Conversor
+
+sys = ss(A,B,C,D);
+% Frequência angular
+w = logspace(1, log10(1e4*2*pi), 1000);
+% Resposta em frequência
+Gjw = freqresp(sys,w);
+% Dimensões do sistema
+[nout, nin, ~] = size(Gjw);
+
+% SISO
+if nout == 1 && nin == 1
+    Gjw = squeeze(Gjw);
+    phi = unwrap(angle(Gjw))*180/pi;
+
+    figure
+    semilogx(w/(2*pi),phi,'LineWidth',2);
+    xlabel('Frequência (Hz)')
+    ylabel('Fase (°)')
+    grid on
+
+% MIMO quadrado
+elseif nout == nin
+    lambda_track = zeros(nout,length(w));
+    for k = 1:length(w)
+        Gk = Gjw(:,:,k);
+        % Decomposição polar
+        [Us,~,Vsd] = svd(Gk);
+        Up = Us*Vsd';
+        lambda = eig(Up);
+
+        if k == 1
+            [~,idx] = sort(angle(lambda));
+            lambda_track(:,k) = lambda(idx);
+        else
+            % Associação dos autovalores entre frequências
+            previous = lambda_track(:,k-1);
+            % Para dimensões maiores que 2:
+            % usa todas as permutações possíveis
+            perms_idx = perms(1:nout);
+            cost = zeros(size(perms_idx,1),1);
+            for i = 1:size(perms_idx,1)
+                cost(i) = norm(lambda(perms_idx(i,:))-previous);
+            end
+            [~,idx] = min(cost);
+            lambda_track(:,k) = lambda(perms_idx(idx,:));
+        end
+    end
+
+    % Fase dos autovalores da parte unitária
+    phi = unwrap(angle(lambda_track),[],2)*180/pi;
+
+
+    figure
+    semilogx(w/(2*pi),phi,'LineWidth',2);
+    xlabel('Frequência (Hz)')
+    ylabel('Fase (°)')
+    grid on
+end

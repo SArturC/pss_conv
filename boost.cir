@@ -11,8 +11,18 @@ Conversor Boost source boost.cir
 .include "boost_params.inc"
 
 * definição dos componentes
-* pwm source
-vpwm	pwm GND PULSE(0 1 0 1e-12 1e-12 {dut*per} {per})
+* PWM
+* Portadora triangular 0-1
+.param delta_d = 0
+.param trise = {per/2}
+Vtri tri GND PWL(0 0 {per/2} 1 {per} 0) r=0
+* Entrada de controle do duty
+* hoje: delta_d = 0
+Ectrl	vctrl GND value={delta_d}
+* duty aplicado
+B_duty	dref GND V = {dut + V(vctrl)}
+* comparador PWM
+B_pwm	pwm GND V = {V(tri)<V(dref) ? 1 : 0}
 
 * entrada
 vg	vin GND  DC   {Vs}
@@ -32,16 +42,28 @@ ro	vout GND {Ro}
 .model Dideal sidiode(Ron=1m Roff=1e12 Rrev=1e6 Vfwd=0 Epsilon=10m)
 
 * COMANDOS DA SIMULAÇÃO
-.options savecurrents TEMP = 27
-
+.options savecurrents TEMP = 27 method=gear
 * PARÂMETROS DA SIMULAÇÃO
 .ic v(vout) = {Vco + (dVco/2)} ; tensão inicial do capacitor
-.tran {per/100} {1000*per} uic
+.options savecurrents
+.tran {per/500} {1000*per} uic
 
 * Medidas
 .meas tran vout_avg AVG V(vout) FROM={900*per} TO={1000*per}
 .meas tran il_avg   AVG I(l1)   FROM={900*per} TO={1000*per}
-.meas tran rl_avg   AVG I(ro)   FROM={900*per} TO={1000*per}
+.meas tran rl_avg   AVG @ro[i]   FROM={900*per} TO={1000*per}
+
+.meas tran vout_max MAX V(vout) FROM={900*per} TO={1000*per}
+.meas tran vout_min MIN V(vout) FROM={900*per} TO={1000*per}
+.meas tran vout_ripple PARAM='vout_max-vout_min'
+
+.meas tran il_max MAX I(l1) FROM={900*per} TO={1000*per}
+.meas tran il_min MIN I(l1) FROM={900*per} TO={1000*per}
+.meas tran il_ripple PARAM='il_max-il_min'
+
+.meas tran io_max MAX @ro[i] FROM={900*per} TO={1000*per}
+.meas tran io_min MIN @ro[i] FROM={900*per} TO={1000*per}
+.meas tran io_ripple PARAM='io_max-io_min'
 
 .control ;
 destroy all
@@ -49,6 +71,7 @@ run
 plot vout
 plot @l1[i]
 plot @ro[i]
+plot tri vctrl dref pwm
 .endc
 .end
 
