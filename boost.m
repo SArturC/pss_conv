@@ -2,22 +2,27 @@ close all; clear; clc
 % =========================================================
 %  1. EXPERIMENTO
 % ==========================================================
-t_final = 5;
-nsim    = 1e3;
-t = linspace(0,t_final,nsim+1)';
-t_step = 1e-2;
+% t_final = 5;
+% nsim    = 1e3;
+% t = linspace(0,t_final,nsim+1)';
+% t_step = 1e-2;
+
+% ==========================================================
+% 2. Excitação
+% ==========================================================
+delta_d = 0.01;      % amplitude
+f_exc   = 100;        % Hz
+n_cycles = 10;       % número de ciclos desejados
 
 % =========================================================
 %  2. PARAMETROS DO CONVERSOR
 % ==========================================================
 Vs  = 10;
-Ci  = 1e-4;
 Vco = 30;
 Io  = 2;
 Ro  = Vco/Io;
-Rinc = -Ro;
-F  = 10e3;
-Ts = 1/F;
+Fsw = 10e3;
+Ts = 1/Fsw;
 dvco = 0.01;
 dIL  = 0.1;
 rL = 0.005;
@@ -36,6 +41,20 @@ L  = (Vs/(dIL*IL))*dut*Ts;
 Co = Io*dut*Ts/(dvco*Vco);
 
 % ==========================================================
+% 3. Simulação
+% ==========================================================
+t_settle = 70e-3;    % início da perturbação
+n_period_settle = 1; % períodos da senoide após o degrau
+
+dt_save = 1/(50*Fsw);    % passo salvo
+dt_max  = 1/(200*Fsw);   % passo máximo integração
+
+t_start = t_settle;
+t_final = t_start + (n_period_settle + n_cycles)/f_exc;
+t_meas1 = t_final - 1/Fsw;
+t_meas2 = t_final;
+
+% ==========================================================
 % 5. EXPORTA PARAMETROS PARA O NGSPICE
 % ==========================================================
 
@@ -51,10 +70,9 @@ fprintf(fid,'.param dVco = %.12g\n',dvco*Vco);
 
 fprintf(fid,'.param Io   = %.12g\n',Io);
 fprintf(fid,'.param Ro   = %.12g\n',Ro);
-fprintf(fid,'.param Rinc = %.12g\n',Rinc);
 
-fprintf(fid,'.param fsw  = %.12g\n',F);
-fprintf(fid,'.param per  = %.12g\n',1/F);
+fprintf(fid,'.param fsw  = %.12g\n',Fsw);
+fprintf(fid,'.param per  = %.12g\n',Ts);
 
 fprintf(fid,'.param dut  = %.12g\n',dut);
 fprintf(fid,'.param IL0  = %.12g\n',IL);
@@ -64,6 +82,18 @@ fprintf(fid,'.param L    = %.12g\n',L);
 fprintf(fid,'.param Co   = %.12g\n',Co);
 
 fprintf(fid,'.param rL   = %.12g\n',rL);
+
+fprintf(fid,'.param delta_d = %.12g\n',delta_d);
+fprintf(fid,'.param f_exc   = %.12g\n',f_exc);
+
+fprintf(fid,'.param t_start = %.12g\n',t_start);
+fprintf(fid,'.param t_stop  = %.12g\n',t_final);
+
+fprintf(fid,'.param dt_save = %.12g\n',dt_save);
+fprintf(fid,'.param dt_max  = %.12g\n',dt_max);
+
+fprintf(fid,'.param t_meas1 = %.12g\n',t_meas1);
+fprintf(fid,'.param t_meas2 = %.12g\n',t_meas2);
 
 fclose(fid);
 
@@ -164,3 +194,48 @@ elseif nout == nin
     ylabel('Fase (°)')
     grid on
 end
+
+
+%%
+
+fname = 'boost_response.csv';
+
+M = readmatrix(fname, "NumHeaderLines", 1);
+
+t     = M(:,1);
+vctrl = M(:,2);
+il    = M(:,3);
+vout  = M(:,4);
+io    = M(:,5);
+
+% Perturbação no duty-cycle
+figure
+plot(t, 1e2*vctrl, 'LineWidth', 2)
+grid on
+xlabel('Tempo (s)')
+ylabel('\Delta d / 1e2')
+title('Perturbação no Duty Cycle')
+
+% Corrente do indutor
+figure
+plot(t, il, 'LineWidth', 2)
+grid on
+xlabel('Tempo (s)')
+ylabel('i_L (A)')
+title('Corrente do Indutor')
+
+% Tensão de saída
+figure
+plot(t, vout, 'LineWidth', 2)
+grid on
+xlabel('Tempo (s)')
+ylabel('v_o (V)')
+title('Tensão de Saída')
+
+% Corrente da carga
+figure
+plot(t, io, 'LineWidth', 2)
+grid on
+xlabel('Tempo (s)')
+ylabel('i_o (A)')
+title('Corrente da Carga')

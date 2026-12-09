@@ -13,12 +13,10 @@ Conversor Boost source boost.cir
 * definição dos componentes
 * PWM
 * Portadora triangular 0-1
-.param delta_d = 0
-.param trise = {per/2}
 Vtri tri GND PWL(0 0 {per/2} 1 {per} 0) r=0
 * Entrada de controle do duty
 * hoje: delta_d = 0
-Ectrl	vctrl GND value={delta_d}
+Ectrl	vctrl GND value={delta_d*sin(2*pi*f_exc*time)*(time>t_start)}
 * duty aplicado
 B_duty	dref GND V = {dut + V(vctrl)}
 * comparador PWM
@@ -42,27 +40,28 @@ ro	vout GND {Ro}
 .model Dideal sidiode(Ron=1m Roff=1e12 Rrev=1e6 Vfwd=0 Epsilon=10m)
 
 * COMANDOS DA SIMULAÇÃO
+.save time v(vctrl) @l1[i] v(vout) @ro[i] v(tri) v(dref) v(pwm)
 .options savecurrents TEMP = 27 method=gear
 * PARÂMETROS DA SIMULAÇÃO
 .ic v(vout) = {Vco + (dVco/2)} ; tensão inicial do capacitor
 .options savecurrents
-.tran {per/500} {1000*per} uic
+.tran {dt_save} {t_final} {t_start} {dt_max} uic
 
 * Medidas
-.meas tran vout_avg AVG V(vout) FROM={900*per} TO={1000*per}
-.meas tran il_avg   AVG I(l1)   FROM={900*per} TO={1000*per}
-.meas tran rl_avg   AVG @ro[i]   FROM={900*per} TO={1000*per}
+.meas tran vout_avg AVG V(vout) FROM={t_meas1} TO={t_meas2}
+.meas tran il_avg   AVG @l1[i]  FROM={t_meas1} TO={t_meas2}
+.meas tran rl_avg   AVG @ro[i]  FROM={t_meas1} TO={t_meas2}
 
-.meas tran vout_max MAX V(vout) FROM={900*per} TO={1000*per}
-.meas tran vout_min MIN V(vout) FROM={900*per} TO={1000*per}
+.meas tran vout_max MAX V(vout) FROM={t_meas1} TO={t_meas2}
+.meas tran vout_min MIN V(vout) FROM={t_meas1} TO={t_meas2}
 .meas tran vout_ripple PARAM='vout_max-vout_min'
 
-.meas tran il_max MAX I(l1) FROM={900*per} TO={1000*per}
-.meas tran il_min MIN I(l1) FROM={900*per} TO={1000*per}
+.meas tran il_max MAX @l1[i] FROM={t_meas1} TO={t_meas2}
+.meas tran il_min MIN @l1[i] FROM={t_meas1} TO={t_meas2}
 .meas tran il_ripple PARAM='il_max-il_min'
 
-.meas tran io_max MAX @ro[i] FROM={900*per} TO={1000*per}
-.meas tran io_min MIN @ro[i] FROM={900*per} TO={1000*per}
+.meas tran io_max MAX @ro[i] FROM={t_meas1} TO={t_meas2}
+.meas tran io_min MIN @ro[i] FROM={t_meas1} TO={t_meas2}
 .meas tran io_ripple PARAM='io_max-io_min'
 
 .control ;
@@ -72,6 +71,14 @@ plot vout
 plot @l1[i]
 plot @ro[i]
 plot tri vctrl dref pwm
+
+* Reamostragem uniforme
+linearize v(vctrl) @l1[i] v(vout) @ro[i]
+
+* Exportação
+set wr_singlescale
+set wr_vecnames
+wrdata boost_response.csv v(vctrl) @l1[i] v(vout) @ro[i]
 .endc
 .end
 
