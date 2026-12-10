@@ -45,7 +45,7 @@ ro	vout GND {Ro}
 * PARÂMETROS DA SIMULAÇÃO
 .ic v(vout) = {Vco + (dVco/2)} ; tensão inicial do capacitor
 .options savecurrents
-.tran {dt_save} {t_final} {t_start} {dt_max} uic
+.tran {dt_save} {t_final} {t_start_save} {dt_max} uic
 
 * Medidas
 .meas tran vout_avg AVG V(vout) FROM={t_meas1} TO={t_meas2}

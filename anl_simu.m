@@ -1,6 +1,6 @@
 close all; clear all; clc
 
-f_exc   = 100;
+f_exc   = 60;
 
 fname = 'boost_response.csv';
 

@@ -4,7 +4,7 @@ close all; clear; clc
 % 1. Excitação
 % ==========================================================
 delta_d = 0.01;      % amplitude
-f_exc   = 100;        % Hz
+f_exc   = 60;        % Hz
 n_cycles = 10;       % número de ciclos desejados
 
 % =========================================================
@@ -39,10 +39,11 @@ Co = Io*dut*Ts/(dvco*Vco);
 t_settle = 70e-3;    % início da perturbação
 n_period_settle = 1; % períodos da senoide após o degrau
 
-dt_save = 1/(50*Fsw);    % passo salvo
+dt_save = 1/(50*Fsw);     % passo salvo
 dt_max  = 1/(1000*Fsw);   % passo máximo integração
 
 t_start = t_settle;
+t_start_save = t_settle + 3/f_exc;
 t_final = t_start + (n_period_settle + n_cycles)/f_exc;
 t_meas1 = t_final - 1/Fsw;
 t_meas2 = t_final;
@@ -80,6 +81,7 @@ fprintf(fid,'.param delta_d = %.12g\n',delta_d);
 fprintf(fid,'.param f_exc   = %.12g\n',f_exc);
 
 fprintf(fid,'.param t_start = %.12g\n',t_start);
+fprintf(fid,'.param t_start_save = %.12g\n',t_start_save);
 fprintf(fid,'.param t_final  = %.12g\n',t_final);
 
 fprintf(fid,'.param dt_save = %.12g\n',dt_save);
