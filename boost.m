@@ -1,14 +1,7 @@
 close all; clear; clc
-% =========================================================
-%  1. EXPERIMENTO
-% ==========================================================
-% t_final = 5;
-% nsim    = 1e3;
-% t = linspace(0,t_final,nsim+1)';
-% t_step = 1e-2;
 
 % ==========================================================
-% 2. Excitação
+% 1. Excitação
 % ==========================================================
 delta_d = 0.01;      % amplitude
 f_exc   = 100;        % Hz
@@ -194,48 +187,3 @@ elseif nout == nin
     ylabel('Fase (°)')
     grid on
 end
-
-
-%%
-
-fname = 'boost_response.csv';
-
-M = readmatrix(fname, "NumHeaderLines", 1);
-
-t     = M(:,1);
-vctrl = M(:,2);
-il    = M(:,3);
-vout  = M(:,4);
-io    = M(:,5);
-
-% Perturbação no duty-cycle
-figure
-plot(t, 1e2*vctrl, 'LineWidth', 2)
-grid on
-xlabel('Tempo (s)')
-ylabel('\Delta d / 1e2')
-title('Perturbação no Duty Cycle')
-
-% Corrente do indutor
-figure
-plot(t, il, 'LineWidth', 2)
-grid on
-xlabel('Tempo (s)')
-ylabel('i_L (A)')
-title('Corrente do Indutor')
-
-% Tensão de saída
-figure
-plot(t, vout, 'LineWidth', 2)
-grid on
-xlabel('Tempo (s)')
-ylabel('v_o (V)')
-title('Tensão de Saída')
-
-% Corrente da carga
-figure
-plot(t, io, 'LineWidth', 2)
-grid on
-xlabel('Tempo (s)')
-ylabel('i_o (A)')
-title('Corrente da Carga')
