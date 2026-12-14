@@ -11,22 +11,22 @@ Using SPARSE 1.3 as Direct Linear Solver
 Operating point simulation skipped by 'uic',
   now using transient initial conditions.
 
-No. of Data Rows : 1006001
+No. of Data Rows : 670666
 
   Measurements for Transient Analysis
 
-vout_avg            =  2.986758e+01 from=  1.799000e-01 to=  1.800000e-01
-il_avg              =  5.051390e+00 from=  1.799000e-01 to=  1.800000e-01
-rl_avg              =  1.991172e+00 from=  1.799000e-01 to=  1.800000e-01
-vout_max            =  2.998025e+01 at=  1.799666e-01
-vout_min            =  2.975252e+01 at=  1.799334e-01
-vout_ripple         =  2.27736e-01
-il_max              =  5.348564e+00 at=  1.799334e-01
-il_min              =  4.754274e+00 at=  1.799667e-01
-il_ripple           =  5.94290e-01
-io_max              =  1.998684e+00 at=  1.799666e-01
-io_min              =  1.983501e+00 at=  1.799334e-01
-io_ripple           =  1.51824e-02
+vout_avg            =  2.98450e+01 from=  1.43233e-01 to=  1.43333e-01
+il_avg              =  6.40534e+00 from=  1.43233e-01 to=  1.43333e-01
+rl_avg              =  1.98966e+00 from=  1.43233e-01 to=  1.43333e-01
+vout_max            =  2.99978e+01 at=  1.43267e-01
+vout_min            =  2.96692e+01 at=  1.43233e-01
+vout_ripple         =  3.28629e-01
+il_max              =  6.70549e+00 at=  1.43333e-01
+il_min              =  6.10680e+00 at=  1.43267e-01
+il_ripple           =  5.98681e-01
+io_max              =  1.99985e+00 at=  1.43267e-01
+io_min              =  1.97794e+00 at=  1.43233e-01
+io_ripple           =  2.19086e-02
 
 
 Warning: command 'plot' is not available during batch simulation, ignored!
@@ -51,44 +51,47 @@ Using SPARSE 1.3 as Direct Linear Solver
 Operating point simulation skipped by 'uic',
   now using transient initial conditions.
 
-No. of Data Rows : 1006001
+No. of Data Rows : 670666
 
   Measurements for Transient Analysis
 
-vout_avg            =  2.986758e+01 from=  1.799000e-01 to=  1.800000e-01
-il_avg              =  5.051390e+00 from=  1.799000e-01 to=  1.800000e-01
-rl_avg              =  1.991172e+00 from=  1.799000e-01 to=  1.800000e-01
-vout_max            =  2.998025e+01 at=  1.799666e-01
-vout_min            =  2.975252e+01 at=  1.799334e-01
-Netlist line no. 57:
+vout_avg            =  2.98450e+01 from=  1.43233e-01 to=  1.43333e-01
+il_avg              =  6.40534e+00 from=  1.43233e-01 to=  1.43333e-01
+rl_avg              =  1.98966e+00 from=  1.43233e-01 to=  1.43333e-01
+vout_max            =  2.99978e+01 at=  1.43267e-01
+vout_min            =  2.96692e+01 at=  1.43233e-01
+Error in netlist line no. 79, new internal line no. 57:
+
 insertnumber: fails.
-  s = ".meas tran vout_ripple param=    2.277362168689621e-01   " u="  2.277362168689621e-01  " id=0
+  s = ".meas tran vout_ripple param=    3.286293319422846e-01   " u="  3.286293319422846e-01  " id=0
 vout_ripple         =   failed
-il_max              =  5.348564e+00 at=  1.799334e-01
-il_min              =  4.754274e+00 at=  1.799667e-01
-Netlist line no. 61:
+il_max              =  6.70549e+00 at=  1.43333e-01
+il_min              =  6.10680e+00 at=  1.43267e-01
+Error in netlist line no. 82, new internal line no. 61:
+
 insertnumber: fails.
-  s = ".meas tran il_ripple param=    5.942901997190964e-01   " u="  5.942901997190964e-01  " id=0
+  s = ".meas tran il_ripple param=    5.986810480886460e-01   " u="  5.986810480886460e-01  " id=0
 il_ripple           =   failed
-io_max              =  1.998684e+00 at=  1.799666e-01
-io_min              =  1.983501e+00 at=  1.799334e-01
-Netlist line no. 65:
+io_max              =  1.99985e+00 at=  1.43267e-01
+io_min              =  1.97794e+00 at=  1.43233e-01
+Error in netlist line no. 85, new internal line no. 65:
+
 insertnumber: fails.
-  s = ".meas tran io_ripple param=    1.518241445793089e-02   " u="  1.518241445793089e-02  " id=0
+  s = ".meas tran io_ripple param=    2.190862212948574e-02   " u="  2.190862212948574e-02  " id=0
 io_ripple           =   failed
 
 
-Total analysis time (seconds) = 7.95016
+Total analysis time (seconds) = 8.3115
 
-Total elapsed time (seconds) = 8.017 
+Total elapsed time (seconds) = 8.381 
 
-Total DRAM available = 30679.578 MB.
-DRAM currently available = 11853.434 MB.
-Maximum ngspice program size =  239.176 MB.
-Current ngspice program size =  230.242 MB.
+Total DRAM available = 14855.270 MB.
+DRAM currently available = 1536.926 MB.
+Maximum ngspice program size =  166.645 MB.
+Current ngspice program size =  157.000 MB.
 
-Shared ngspice pages =   11.438 MB.
-Text (code) pages =    6.406 MB.
+Shared ngspice pages =   10.512 MB.
+Text (code) pages =    5.879 MB.
 Stack = 0 bytes.
-Library pages =  218.965 MB.
+Library pages =  146.609 MB.
 

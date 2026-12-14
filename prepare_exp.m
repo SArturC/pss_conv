@@ -149,7 +149,7 @@ function expData = prepare_exp(f_exc,cfg)
         title('Frequency Response Phase');
     end
     
-    expData.f_exc     = f_exc;     expData.nuF_TF    = nuF_model;
-    expData.nu_LMI    = nu_LMI;    expData.phase     = phase_model;
+    expData.f_exc     = f_exc;     expData.nu_TF    = nuF_model;
+    expData.nu_LMI    = nu_LMI;    expData.phase_TF = phase_model;
     expData.paramFile = paramFile;
 end

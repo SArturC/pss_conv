@@ -1,0 +1,22 @@
+﻿COMPARAÇÃO DOS DOIS ENSAIOS COM AMPLITUDE DE DUTY 0,01
+
+Extraia o ZIP e abra comparacao.html no navegador. Não precisa de internet.
+
+tabela_comparativa.csv: 31 linhas, com os dois ensaios lado a lado.
+Formato CSV: UTF-8 com BOM, separador ponto e vírgula, decimal vírgula.
+Adequado para importação no Excel em português. Colunas com unidades no nome.
+dados_selecionados.json: os 62 registros selecionados e identificação das fontes.
+
+Ensaio 1: D(t)=0,50+0,01 sen(ωt), selecionado do experimento 1 de varredura_1.bin.
+Ensaio 2: D(t)=0,75+0,01 sen(ωt), de varredura_2.bin.
+Os outros ensaios de amplitude 0,02/0,05/0,10 foram excluídos deste pacote.
+
+Tensão em volts; amplitude de pico da fundamental; fase em graus entre -180 e180.
+Frequência comandada pelo DDS. A fase inclui a dinâmica do sensor/PWM.
+Resíduo RMS e indicadores de qualidade mantidos para avaliação.
+Os dois ensaios usam a mesma calibração de tensão, validada até30,033V;
+o ensaio D=0,75 mede acima dessa faixa por extrapolação.
+Não foi confirmado neste conjunto que a corrente permaneceu sempre positiva.
+
+CSV de qualidade: flags0=sem alerta,1=componente fraca,2=variação entre
+meias-janelas,3=ambos. Ganho_V_por_duty=amplitude_pico_V/0,01.

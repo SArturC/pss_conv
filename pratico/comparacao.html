@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comparação: duty médio 0,50 e 0,75 — amplitude 0,01</title><style>
+body{font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:#203247;background:#f5f7fa;margin:0}main{max-width:1400px;margin:28px auto;padding:24px;background:white;border-radius:12px}h1{font-size:27px;color:#154363}h2{font-size:21px}p,li{line-height:1.55}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}th,td{padding:9px;border:1px solid #dce3eb;text-align:right;white-space:nowrap}thead th{background:#e9f1f8}.group050{background:#e0edfb}.group075{background:#e2f2e9}.warn{background:#fff0ce;font-weight:600}.notice{border-left:4px solid #c79329;background:#fff7e5;padding:12px 16px}.small{font-size:13px;color:#526476}.summary td:first-child{text-align:left}code{overflow-wrap:anywhere}footer{margin-top:25px;font-size:13px;color:#526476}a{color:#145d91}@media print{body{background:white}main{margin:0;padding:0}.scroll{overflow:visible}table{font-size:10px}th,td{padding:4px}thead{display:table-header-group}}
+</style></head><body><main><h1>Comparação de duas varreduras com amplitude de duty 0,01</h1>
+<p><b>Ensaio 1:</b> D(t)=0,50+0,01·sen(ωt), duty entre 49% e 51%.<br><b>Ensaio 2:</b> D(t)=0,75+0,01·sen(ωt), duty entre 74% e 76%.</p>
+<p>31 frequências por ensaio, de 10 a 10.000 rad/s (aproximadamente 1,59 a 1.591,55 Hz). PWM e aquisição a 12 kHz. Entrada nominal de 10 V, carga nominal de 100 Ω, indutor de 2,8 mH e capacitância de saída de 235 µF. Em cada ponto: 5 s de acomodação e janela de medição de pelo menos 3 s e 10 períodos.</p>
+<p>Os dois ensaios terminaram sem falha registrada. Neste relatório foram selecionados exclusivamente os resultados com amplitude 0,01; os ensaios com 0,02, 0,05 e 0,10 não estão incluídos.</p>
+<h2>Resumo dos pontos medidos</h2><table class="summary"><thead><tr><th>Duty médio</th><th>Tensão média: mínimo–máximo (V)</th><th>Maior amplitude medida (V de pico)</th><th>Frequência desse ponto (Hz)</th><th>Pontos com alerta</th></tr></thead><tbody>
+<tr><td>0,50</td><td>18,2964–18,3123</td><td>0,759441</td><td>79,76643</td><td>7/31</td></tr>
+<tr><td>0,75</td><td>34,7016–34,7754</td><td>2,016981</td><td>39,97792</td><td>7/31</td></tr>
+</tbody></table><p class="notice"><b>Interpretação:</b> a amplitude é a componente fundamental em valor de pico, e não RMS. A fase está entre −180° e +180°; por exemplo, +176° equivale a −184°. A frequência é a imposta pelo DDS. A fase inclui a dinâmica do sensor e do PWM/driver. As tensões usam a nova calibração, medida até 30,033 V; os valores do ensaio com duty médio 0,75 usam extrapolação acima dessa faixa. Não há dados suficientes neste conjunto para confirmar que a corrente permaneceu positiva.</p>
+<h2>Tabela comparativa completa</h2><p>Modelo de reconstrução para cada linha: <b>v(t)≈V<sub>média</sub>+A·sen(2πft+φ·π/180)</b>. Os dois blocos da tabela usam a mesma frequência da linha.</p>
+<p><a href="tabela_comparativa.csv" download>Baixar a tabela em CSV</a> · <a href="dados_selecionados.json" download>Dados selecionados em JSON</a></p>
+<div class="scroll"><table><thead><tr><th rowspan="2">ω (rad/s)</th><th rowspan="2">f (Hz)</th><th colspan="5" class="group050">Duty médio 0,50 — amplitude 0,01</th><th colspan="5" class="group075">Duty médio 0,75 — amplitude 0,01</th></tr><tr>
+<th>Média (V)</th><th>Amplitude pico (V)</th><th>Fase (°)</th><th>Resíduo RMS (V)</th><th>Qualidade</th>
+<th>Média (V)</th><th>Amplitude pico (V)</th><th>Fase (°)</th><th>Resíduo RMS (V)</th><th>Qualidade</th>
+</tr></thead><tbody>
+<tr><td>10,000</td><td>1,59155</td>
+<td>18,307784</td><td>0,348328</td><td>-1,071</td><td>0,531580</td><td>OK</td>
+<td>34,775444</td><td>1,216684</td><td>-1,584</td><td>0,522430</td><td>OK</td>
+</tr>
+<tr><td>12,589</td><td>2,00364</td>
+<td>18,309268</td><td>0,353012</td><td>-0,977</td><td>0,540248</td><td>OK</td>
+<td>34,770140</td><td>1,219176</td><td>-1,971</td><td>0,510127</td><td>OK</td>
+</tr>
+<tr><td>15,849</td><td>2,52244</td>
+<td>18,309238</td><td>0,352870</td><td>-0,299</td><td>0,542776</td><td>OK</td>
+<td>34,766360</td><td>1,221632</td><td>-2,665</td><td>0,522601</td><td>OK</td>
+</tr>
+<tr><td>19,953</td><td>3,17556</td>
+<td>18,303312</td><td>0,349218</td><td>-1,821</td><td>0,541585</td><td>OK</td>
+<td>34,763520</td><td>1,217833</td><td>-2,939</td><td>0,518480</td><td>OK</td>
+</tr>
+<tr><td>25,119</td><td>3,99779</td>
+<td>18,305438</td><td>0,350325</td><td>-2,331</td><td>0,538659</td><td>OK</td>
+<td>34,757364</td><td>1,224013</td><td>-3,807</td><td>0,511470</td><td>OK</td>
+</tr>
+<tr><td>31,623</td><td>5,03292</td>
+<td>18,306896</td><td>0,349731</td><td>-1,645</td><td>0,536500</td><td>OK</td>
+<td>34,758044</td><td>1,226988</td><td>-5,269</td><td>0,525918</td><td>OK</td>
+</tr>
+<tr><td>39,811</td><td>6,33607</td>
+<td>18,308000</td><td>0,352815</td><td>-2,795</td><td>0,536789</td><td>OK</td>
+<td>34,751528</td><td>1,228988</td><td>-6,267</td><td>0,516082</td><td>OK</td>
+</tr>
+<tr><td>50,119</td><td>7,97664</td>
+<td>18,306012</td><td>0,350547</td><td>-1,579</td><td>0,539617</td><td>OK</td>
+<td>34,757008</td><td>1,254391</td><td>-7,973</td><td>0,513278</td><td>OK</td>
+</tr>
+<tr><td>63,096</td><td>10,04200</td>
+<td>18,311542</td><td>0,358588</td><td>-3,183</td><td>0,533315</td><td>OK</td>
+<td>34,752648</td><td>1,260386</td><td>-10,023</td><td>0,516191</td><td>OK</td>
+</tr>
+<tr><td>79,433</td><td>12,64213</td>
+<td>18,311512</td><td>0,363778</td><td>-4,247</td><td>0,538835</td><td>OK</td>
+<td>34,748908</td><td>1,286238</td><td>-13,377</td><td>0,516321</td><td>OK</td>
+</tr>
+<tr><td>100,000</td><td>15,91549</td>
+<td>18,309542</td><td>0,355814</td><td>-5,765</td><td>0,537593</td><td>OK</td>
+<td>34,748116</td><td>1,340683</td><td>-17,223</td><td>0,519286</td><td>OK</td>
+</tr>
+<tr><td>125,893</td><td>20,03642</td>
+<td>18,304270</td><td>0,366153</td><td>-8,453</td><td>0,536153</td><td>OK</td>
+<td>34,743676</td><td>1,429112</td><td>-23,111</td><td>0,512134</td><td>OK</td>
+</tr>
+<tr><td>158,489</td><td>25,22436</td>
+<td>18,301928</td><td>0,376743</td><td>-9,251</td><td>0,540306</td><td>OK</td>
+<td>34,748612</td><td>1,566582</td><td>-32,795</td><td>0,521516</td><td>OK</td>
+</tr>
+<tr><td>199,526</td><td>31,75559</td>
+<td>18,303552</td><td>0,382357</td><td>-12,193</td><td>0,534037</td><td>OK</td>
+<td>34,736524</td><td>1,834356</td><td>-50,341</td><td>0,532226</td><td>OK</td>
+</tr>
+<tr><td>251,189</td><td>39,97792</td>
+<td>18,301106</td><td>0,424210</td><td>-16,827</td><td>0,534334</td><td>OK</td>
+<td>34,719852</td><td>2,016981</td><td>-85,239</td><td>0,527044</td><td>OK</td>
+</tr>
+<tr><td>316,228</td><td>50,32921</td>
+<td>18,307058</td><td>0,485943</td><td>-24,267</td><td>0,536004</td><td>OK</td>
+<td>34,705376</td><td>1,522072</td><td>-126,805</td><td>0,512481</td><td>OK</td>
+</tr>
+<tr><td>398,107</td><td>63,36072</td>
+<td>18,310406</td><td>0,599932</td><td>-39,403</td><td>0,541390</td><td>OK</td>
+<td>34,701584</td><td>0,913762</td><td>-154,059</td><td>0,526107</td><td>OK</td>
+</tr>
+<tr><td>501,187</td><td>79,76643</td>
+<td>18,312336</td><td>0,759441</td><td>-79,891</td><td>0,527208</td><td>OK</td>
+<td>34,703032</td><td>0,526000</td><td>-172,161</td><td>0,536903</td><td>OK</td>
+</tr>
+<tr><td>630,957</td><td>100,41998</td>
+<td>18,296478</td><td>0,527427</td><td>-131,333</td><td>0,538300</td><td>OK</td>
+<td>34,716716</td><td>0,323095</td><td>176,103</td><td>0,544483</td><td>OK</td>
+</tr>
+<tr><td>794,328</td><td>126,42126</td>
+<td>18,301554</td><td>0,277289</td><td>-158,773</td><td>0,539775</td><td>OK</td>
+<td>34,715360</td><td>0,199301</td><td>164,711</td><td>0,546395</td><td>OK</td>
+</tr>
+<tr><td>1000,000</td><td>159,15494</td>
+<td>18,302446</td><td>0,145880</td><td>-173,808</td><td>0,538505</td><td>OK</td>
+<td>34,714676</td><td>0,127246</td><td>154,311</td><td>0,544652</td><td>OK</td>
+</tr>
+<tr><td>1258,925</td><td>200,36420</td>
+<td>18,305568</td><td>0,086930</td><td>179,703</td><td>0,542074</td><td>OK</td>
+<td>34,714536</td><td>0,093069</td><td>145,255</td><td>0,540748</td><td>OK</td>
+</tr>
+<tr><td>1584,893</td><td>252,24359</td>
+<td>18,303438</td><td>0,054176</td><td>170,209</td><td>0,537750</td><td>OK</td>
+<td>34,709728</td><td>0,055545</td><td>136,313</td><td>0,543894</td><td>OK</td>
+</tr>
+<tr><td>1995,262</td><td>317,55586</td>
+<td>18,300408</td><td>0,034141</td><td>169,075</td><td>0,544669</td><td>OK</td>
+<td>34,718400</td><td>0,048349</td><td>117,859</td><td>0,543178</td><td>OK</td>
+</tr>
+<tr><td>2511,886</td><td>399,77914</td>
+<td>18,296440</td><td>0,012447</td><td>122,936</td><td>0,540805</td><td class="warn">Fraca + variação</td>
+<td>34,714772</td><td>0,027849</td><td>105,235</td><td>0,552684</td><td class="warn">Variação</td>
+</tr>
+<tr><td>3162,278</td><td>503,29212</td>
+<td>18,301584</td><td>0,015194</td><td>151,301</td><td>0,540605</td><td class="warn">Fraca</td>
+<td>34,713120</td><td>0,020807</td><td>90,032</td><td>0,544357</td><td class="warn">Variação</td>
+</tr>
+<tr><td>3981,072</td><td>633,60724</td>
+<td>18,299348</td><td>0,008340</td><td>153,789</td><td>0,539493</td><td class="warn">Fraca + variação</td>
+<td>34,706608</td><td>0,019682</td><td>92,833</td><td>0,540281</td><td class="warn">Fraca + variação</td>
+</tr>
+<tr><td>5011,872</td><td>797,66426</td>
+<td>18,299494</td><td>0,004333</td><td>145,085</td><td>0,543972</td><td class="warn">Fraca + variação</td>
+<td>34,708348</td><td>0,020667</td><td>69,671</td><td>0,540166</td><td class="warn">Variação</td>
+</tr>
+<tr><td>6309,573</td><td>1004,19980</td>
+<td>18,302494</td><td>0,004010</td><td>112,831</td><td>0,539452</td><td class="warn">Fraca + variação</td>
+<td>34,708336</td><td>0,009244</td><td>78,005</td><td>0,515299</td><td class="warn">Fraca + variação</td>
+</tr>
+<tr><td>7943,282</td><td>1264,21265</td>
+<td>18,297436</td><td>0,005102</td><td>62,916</td><td>0,550106</td><td class="warn">Fraca + variação</td>
+<td>34,711240</td><td>0,013475</td><td>73,165</td><td>0,520360</td><td class="warn">Fraca + variação</td>
+</tr>
+<tr><td>10000,000</td><td>1591,54943</td>
+<td>18,299974</td><td>0,004355</td><td>80,823</td><td>0,540714</td><td class="warn">Fraca</td>
+<td>34,706624</td><td>0,005522</td><td>73,494</td><td>0,527090</td><td class="warn">Fraca + variação</td>
+</tr>
+</tbody></table></div><p class="small">Qualidade: “Fraca” indica componente pequena frente ao resíduo; “Variação” indica diferença relevante entre as duas metades da janela. São indicadores heurísticos. “OK” significa ausência desses alertas, sem garantir exatidão ou condução contínua. O resíduo inclui ruído, harmônicas e componentes não representadas pelo ajuste DC+senoide; não equivale diretamente à incerteza da amplitude.</p>
+<h2>Proveniência</h2><p class="small">Duty 0,50: primeiro experimento de <code>varredura_1.bin</code>.<br>Duty 0,75: <code>varredura_2.bin</code>.<br>Valores extraídos dos vetores na RAM do STM32 e preservados sem recalcular os coeficientes medidos. Os máximos do resumo são máximos entre os pontos amostrados, e não uma identificação contínua da ressonância.</p>
+<footer>HTML autocontido: funciona sem internet. Para os links CSV/JSON, extraia todos os arquivos do ZIP na mesma pasta.</footer></main></body></html>

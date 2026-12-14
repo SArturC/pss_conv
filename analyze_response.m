@@ -1,4 +1,17 @@
 function meas = analyze_response(csvFile, f_exc, cfg)
+% ==========================================================
+% Analyze Response
+% Analisa os resultados da simulação transitória do conversor.
+% ==========================================================
+    if nargin < 3 || isempty(cfg), cfg = struct(); end
+    defaults.verbose = false;
+    fields = fieldnames(defaults);
+    for k = 1:length(fields)
+        name = fields{k};
+        if ~isfield(cfg,name) || isempty(cfg.(name))
+            cfg.(name) = defaults.(name);
+        end
+    end
 
     M = readmatrix(csvFile, "NumHeaderLines", 1);
 
@@ -60,7 +73,7 @@ function meas = analyze_response(csvFile, f_exc, cfg)
     y_rec = amp_y*cos(w0*(t) - phi_y);
 
     % Resultados
-    meas.nuF = real(Ghat);
+    meas.nu_Data = real(Ghat);
 
     % Convenção de fase do diagrama de Bode
     meas.phase = -rad2deg(angle(Ghat));
